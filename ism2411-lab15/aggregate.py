@@ -59,3 +59,34 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.close()
 # December had the highest revenue at $199,684.11, which is 26.48% above the monthly average.
+
+# Exercise 3
+mean_order = df["revenue"].mean()
+median_order = df["revenue"].median()
+
+print(f"Mean order size: ${mean_order:,.2f}")
+print(f"Median order size: ${median_order:,.2f}")
+
+plt.figure(figsize=(8, 5))
+plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="black")
+plt.title("Order Size Distribution")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150)
+plt.close()
+#The data is skewed to the right, so for a business analyst, the median would be a better measure of the center because the mean is greater than the median because of the higher end of values influencing the average.
+
+#Exercise 4
+print("Max order revenue:", df["revenue"].max())
+print("Min order revenue:", df["revenue"].min())
+
+plt.figure(figsize=(8, 5))
+plt.scatter(range(len(df)), df["revenue"], alpha=0.5, s=15, color="steelblue")
+plt.title("Order Revenue Outliers (Dot Plot)")
+plt.xlabel("Order Index")
+plt.ylabel("Order Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150)
+plt.close()
+#The question I wanted to answer is if there are any extremeities or outliers in the data. 
