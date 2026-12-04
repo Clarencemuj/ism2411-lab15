@@ -1,8 +1,18 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
+#Self Reflection Questions
+#1: I would say the fourth chart would be the one that people might struggle with initially because it is a scatterplot, and it might be hard to actually find the outleirs despite the fact that it is a scatterplot.
+#2: 
+#Chart 1:The South region made $605,454.95 in total revenue, which is 28.61% above the combined region average of $470,758.98
+#Chart 2: December had the highest revenue at $199,684.11, which is 26.48% above the monthly average of $157,883.43
+#Chart 3: "The mean order size of $409.32 is $264.33 above the median order size of $144.99, which is 182.30% higher."
 
-# Exercise 1
+#3: I would say using seaborn is a little unclear because it is a bit newer for me, since we have been using more of the matplotlib. But it is more efficent than matplotlib for some of the charts we did.
+# ==============================================================================
+# Exercise 1, Chart 1: Total Revenue by Region
+# Business Question: Which sales region generates the highest total revenue?
+# ==============================================================================
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
 
 #Total Revenue by Region, Descending Order
@@ -25,7 +35,10 @@ plt.savefig("charts/q1_revenue_by_region.png", dpi=150)
 plt.close()
 # The South region generated the highest total revenue at $605,454.95
 
-# Exercise 2
+# ==============================================================================
+# Exercise 2, Chart 2: Monthly Revenue Trend
+# Business Question: How does total revenue fluctuate across the months of the year?
+# ==============================================================================
 df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
 df["month"] = df["order_date"].dt.month
 
@@ -61,7 +74,10 @@ plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.close()
 # December had the highest revenue at $199,684.11, which is 26.48% above the monthly average.
 
-# Exercise 3
+# ==============================================================================
+# Exercise 3, Chart 3: Order Size Distribution
+# Business Question: How are individual order revenues distributed, and how does right skew affect mean versus median order size?
+# ==============================================================================
 mean_order = df["revenue"].mean()
 median_order = df["revenue"].median()
 
@@ -78,7 +94,10 @@ plt.savefig("charts/q3_order_distribution.png", dpi=150)
 plt.close()
 #The data is skewed to the right, so for a business analyst, the median would be a better measure of the center because the mean is greater than the median because of the higher end of values influencing the average.
 
-#Exercise 4
+# ==============================================================================
+# Exercise 4,Chart 4: Order Revenue Outliers
+# Business Question: Are there extreme high or low order revenues that stand out as outliers across orders?
+# ==============================================================================
 print("Max order revenue:", df["revenue"].max())
 print("Min order revenue:", df["revenue"].min())
 
@@ -113,3 +132,16 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_trend.png", dpi=150)
 plt.close()
 #The difference I observe is that the original q2 monthly trend requires a lot more code than the new q2 monthly trend. Also, the new q2 monthly trend is easier to read as well from an outside perspective.
+
+#Exercise 6
+
+region_summary = df.groupby("region", as_index=False).agg(
+    total_revenue=("revenue", "sum"),
+    order_count=("revenue", "count"),  
+)
+region_summary["avg_order_value"] = (
+    region_summary["total_revenue"] / region_summary["order_count"]
+)
+
+print(region_summary)
+#The south has the greater total orders. The west however has the highest average order value.
