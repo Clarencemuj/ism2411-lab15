@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import seaborn as sns
 
 # Exercise 1
 df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
@@ -89,4 +90,26 @@ plt.ylabel("Order Revenue ($)")
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png", dpi=150)
 plt.close()
-#The question I wanted to answer is if there are any extremeities or outliers in the data. 
+#The question I wanted to answer was what the max and min order revenue was, and I also wanted to visualize the outliers in the data. The max order revenue is $19,999.99 and the min order revenue is $0.00. The dot plot shows that there are a few high-value orders that are outliers compared to the rest of the data.
+
+#Exercise 5 (Applied to Q2)
+
+plt.figure(figsize=(9, 5))
+sns.lineplot(
+    data=monthly_rev,
+    x="month",
+    y="revenue",
+    marker="o",
+    color="darkorange",
+)
+plt.xticks(
+    range(1, 13),
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+)
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Total Revenue ($)")
+plt.tight_layout()
+plt.savefig("charts/q2_monthly_trend.png", dpi=150)
+plt.close()
+#The difference I observe is that the original q2 monthly trend requires a lot more code than the new q2 monthly trend. Also, the new q2 monthly trend is easier to read as well from an outside perspective.
